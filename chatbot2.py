@@ -18,11 +18,11 @@ client = OpenAI(
 
 st.set_page_config(
     page_title="Chatbot",
-    page_icon="📄",
+    page_icon="",
     layout="wide"
 )
 
-st.title("📄🛡️ Production Chatbot")
+st.title(" Production Chatbot")
 
 # =========================
 # SESSION STATE
@@ -132,7 +132,7 @@ If you feel unsafe right now, please reach out to your local emergency services.
 # PDF PROCESSING
 # =========================
 
-uploaded_file = st.file_uploader("📄 Upload PDF", type=["pdf"])
+uploaded_file = st.file_uploader(" Upload PDF", type=["pdf"])
 
 if uploaded_file:
     if st.button("Process PDF"):
@@ -170,7 +170,7 @@ QUESTION:
 
 if st.session_state.pdf_text:
 
-    st.markdown("## 💬 Chat with your PDF")
+    st.markdown("##  Chat with your PDF")
 
     user_input = st.text_input("Ask something")
 
@@ -217,14 +217,14 @@ if st.session_state.pdf_text:
 
 for role, msg in st.session_state.chat:
     if role == "You":
-        st.markdown(f"**🧑 You:** {msg}")
+        st.markdown(f"** You:** {msg}")
     else:
-        st.markdown(f"**🤖 Bot:** {msg}")
+        st.markdown(f"** Bot:** {msg}")
 
 # =========================
 # CLEAR CHAT
 # =========================
 
-if st.button("🧹 Clear Chat"):
+if st.button(" Clear Chat"):
     st.session_state.chat = []
     st.rerun()
